@@ -1,0 +1,30 @@
+environment:
+  type: gridworld
+  size: 8
+  goal: [7, 7]
+  start: [0, 0]
+  obstacles: [[2, 2], [3, 3], [4, 4], [5, 5]]
+
+algorithm:
+  type: deep_irl
+  state_dim: 64
+  hidden_dims: [128, 64, 32]
+  learning_rate: 0.001
+  max_epochs: 500
+
+training:
+  num_expert_trajectories: 20
+  max_steps_per_trajectory: 100
+  save_checkpoints: true
+  checkpoint_interval: 50
+
+logging:
+  level: INFO
+  use_tensorboard: true
+  log_dir: logs
+  use_wandb: false
+
+visualization:
+  save_plots: true
+  plot_dir: plots
+  show_plots: true

@@ -1,0 +1,29 @@
+environment:
+  type: gridworld
+  size: 5
+  goal: [4, 4]
+  start: [0, 0]
+  obstacles: []
+
+algorithm:
+  type: mmp
+  learning_rate: 0.1
+  max_iterations: 100
+  convergence_threshold: 1e-4
+
+training:
+  num_expert_trajectories: 10
+  max_steps_per_trajectory: 50
+  save_checkpoints: true
+  checkpoint_interval: 10
+
+logging:
+  level: INFO
+  use_tensorboard: true
+  log_dir: logs
+  use_wandb: false
+
+visualization:
+  save_plots: true
+  plot_dir: plots
+  show_plots: true
